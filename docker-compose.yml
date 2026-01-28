@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+
+  auth-service:
+    build: ./services/auth-service
+    container_name: auth-service
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./services/auth-service/.env
+    depends_on:
+      - auth-db
+
+  auth-db:
+    image: postgres:15
+    container_name: auth-db
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - auth-db-data:/var/lib/postgresql/data
+
+
+  posts-service:
+    build: ./services/posts-service
+    container_name: posts-service
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./services/posts-service/.env
+    depends_on:
+      - posts-db
+
+  posts-db:
+    image: postgres:15
+    container_name: posts-db
+    environment:
+      POSTGRES_DB: posts_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - posts-db-data:/var/lib/postgresql/data
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - auth-service
+      - posts-service
+
+volumes:
+  auth-db-data:
+  posts-db-data:

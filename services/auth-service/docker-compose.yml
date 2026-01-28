@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  auth-db:
+    image: postgres:15
+    container_name: auth-db
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - auth-db-data:/var/lib/postgresql/data
+
+volumes:
+  auth-db-data:
